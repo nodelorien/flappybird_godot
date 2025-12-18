@@ -1,0 +1,138 @@
+[gd_scene load_steps=16 format=3 uid="uid://d12yyfhv0k6ux"]
+
+[ext_resource type="Script" uid="uid://rktgnllitrtu" path="res://scenes/actor/player.gd" id="1_5lbfj"]
+[ext_resource type="Texture2D" uid="uid://busd4c1iqduf7" path="res://assets/Sprite/FlappyAsset/bluebird-downflap.png" id="1_aqlft"]
+[ext_resource type="Texture2D" uid="uid://cr6tic3nawm0r" path="res://assets/Sprite/FlappyAsset/bluebird-midflap.png" id="2_5lbfj"]
+[ext_resource type="Texture2D" uid="uid://b787i3jvie7gs" path="res://assets/Sprite/FlappyAsset/bluebird-upflap.png" id="3_ovlai"]
+[ext_resource type="Texture2D" uid="uid://p5lybi6cb5ey" path="res://assets/Sprite/FlappyAsset/redbird-downflap.png" id="4_c0esu"]
+[ext_resource type="Texture2D" uid="uid://cavxa2r15c8go" path="res://assets/Sprite/FlappyAsset/redbird-midflap.png" id="5_f5yxw"]
+[ext_resource type="Texture2D" uid="uid://rphm0ypnmupy" path="res://assets/Sprite/FlappyAsset/redbird-upflap.png" id="6_u0daj"]
+[ext_resource type="Texture2D" uid="uid://cq8buc5xfw6fr" path="res://assets/Sprite/FlappyAsset/yellowbird-downflap.png" id="7_y6nb6"]
+[ext_resource type="Texture2D" uid="uid://benllp01gi4kw" path="res://assets/Sprite/FlappyAsset/yellowbird-midflap.png" id="8_ys7wu"]
+[ext_resource type="Texture2D" uid="uid://d1touklklrd77" path="res://assets/Sprite/FlappyAsset/yellowbird-upflap.png" id="9_63xvm"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u7hwf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_aqlft")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_5lbfj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ovlai")
+}],
+"loop": true,
+"name": &"blue",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_c0esu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_f5yxw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_u0daj")
+}],
+"loop": true,
+"name": &"red",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_y6nb6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ys7wu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_63xvm")
+}],
+"loop": true,
+"name": &"yellow",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mkn77"]
+radius = 14.0357
+
+[sub_resource type="Animation" id="Animation_aqlft"]
+resource_name = "get_ready"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -16)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.500939),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -16)]
+}
+
+[sub_resource type="Animation" id="Animation_5lbfj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ovlai"]
+_data = {
+&"RESET": SubResource("Animation_5lbfj"),
+&"get_ready": SubResource("Animation_aqlft")
+}
+
+[node name="Player" type="Area2D"]
+position = Vector2(72, 58)
+script = ExtResource("1_5lbfj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_u7hwf")
+animation = &"red"
+frame_progress = 0.728931
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_mkn77")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ovlai")
+}

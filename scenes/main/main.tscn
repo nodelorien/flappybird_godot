@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://ymr8g7vcqj8f"]
+
+[ext_resource type="PackedScene" uid="uid://cvuwtuhsmv1f3" path="res://scenes/user_interface/bg.tscn" id="1_iuonh"]
+[ext_resource type="PackedScene" uid="uid://d12yyfhv0k6ux" path="res://scenes/actor/player.tscn" id="2_k2fmo"]
+
+[node name="main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG" parent="." instance=ExtResource("1_iuonh")]
+
+[node name="Player" parent="BG" instance=ExtResource("2_k2fmo")]
+position = Vector2(149, 249)
